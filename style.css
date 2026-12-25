@@ -1,0 +1,1422 @@
+/* ============================================================================
+   BYTECRAFT HACKATHON — Matrix Classic Stylesheet
+   Pure CSS3 • Dark Mode Default • Full Responsive Design (360px → Desktop)
+   Edit the color variables inside :root and [data-theme="light"] to re-theme.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. COLOR PALETTE & DESIGN TOKENS ("Matrix Classic")
+   ---------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --bg: #0a0f0d;
+  --surface: rgba(10, 20, 16, 0.82);
+  --surface-strong: rgba(10, 20, 16, 0.92);
+  --surface-hover: rgba(0, 255, 136, 0.08);
+  --text-primary: #e6fff2;
+  --text-secondary: #7da894;
+  --accent: #00ff88;
+  --accent-rgb: 0, 255, 136;
+  --accent-contrast: #07120c;
+  --glitch: #ff2a54;
+  --glitch-rgb: 255, 42, 84;
+  --border: rgba(0, 255, 136, 0.34);
+  --border-subtle: rgba(0, 255, 136, 0.16);
+  --vignette-center: rgba(10, 15, 13, 0.72);
+  --vignette-edge: rgba(10, 15, 13, 0.14);
+  --hero-scrim: rgba(10, 15, 13, 0.9);
+  --hero-scrim-mid: rgba(10, 15, 13, 0.58);
+  --scanline-color: rgba(0, 0, 0, 0.14);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.42), 0 0 24px rgba(0, 255, 136, 0.08);
+  --glow-text: 0 0 18px rgba(0, 255, 136, 0.42), 0 0 42px rgba(0, 255, 136, 0.16);
+  --glow-colon: 0 0 14px rgba(0, 255, 136, 0.65);
+  --glow-sharp: 0 0 14px rgba(0, 255, 136, 0.28);
+  --spotlight-color: rgba(0, 255, 136, 0.085);
+  --scan-beam-color: rgba(0, 255, 136, 0.075);
+  --shimmer-color: rgba(255, 255, 255, 0.34);
+  --terminal-bar: rgba(13, 28, 22, 0.92);
+  --dot-red: #ff5f56;
+  --dot-yellow: #ffbd2e;
+  --dot-green: #00ff88;
+}
+
+[data-theme="light"] {
+  --bg: #f2f7f4;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: rgba(255, 255, 255, 0.95);
+  --surface-hover: rgba(4, 120, 87, 0.07);
+  --text-primary: #0f1f18;
+  --text-secondary: #3b5e4f;
+  --accent: #047857;
+  --accent-rgb: 4, 120, 87;
+  --accent-contrast: #ffffff;
+  --glitch: #be123c;
+  --glitch-rgb: 190, 18, 60;
+  --border: rgba(4, 120, 87, 0.34);
+  --border-subtle: rgba(4, 120, 87, 0.16);
+  --vignette-center: rgba(242, 247, 244, 0.78);
+  --vignette-edge: rgba(242, 247, 244, 0.18);
+  --hero-scrim: rgba(242, 247, 244, 0.94);
+  --hero-scrim-mid: rgba(242, 247, 244, 0.64);
+  --scanline-color: rgba(15, 31, 24, 0.03);
+  --shadow-card: 0 10px 28px rgba(15, 31, 24, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  --glow-text: 0 2px 0 rgba(4, 120, 87, 0.12);
+  --glow-colon: none;
+  --glow-sharp: 0 1px 0 rgba(4, 120, 87, 0.12);
+  --spotlight-color: rgba(4, 120, 87, 0.075);
+  --scan-beam-color: rgba(4, 120, 87, 0.06);
+  --shimmer-color: rgba(255, 255, 255, 0.42);
+  --terminal-bar: rgba(230, 240, 234, 0.95);
+  --dot-red: #dc2626;
+  --dot-yellow: #d97706;
+  --dot-green: #047857;
+}
+
+/* Font family tokens */
+:root {
+  --font-display: 'Pixelify Sans', monospace;
+  --font-sharp: 'Chakra Petch', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+/* ----------------------------------------------------------------------------
+   2. RESET & BASE STYLES
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Clear accessible keyboard focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+   3. BACKGROUND LAYERS (Binary Rain Canvas, Vignette, Scanlines, Glitch Bars)
+   ---------------------------------------------------------------------------- */
+.matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 64% 60% at 50% 48%,
+    var(--vignette-center) 0%,
+    var(--vignette-edge) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition: background 0.3s ease;
+}
+
+/* Light subtle CRT scanlines */
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    var(--scanline-color) 2px,
+    var(--scanline-color) 4px
+  );
+  opacity: 0.7;
+}
+
+/* Subtle desktop-only cursor spotlight following the mouse smoothly */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color) 0%,
+    rgba(0, 0, 0, 0) 68%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.cursor-spotlight.is-active {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-spotlight {
+    display: none;
+  }
+}
+
+/* Brief horizontal glitch bars shown only during the zero-hour finale */
+.glitch-bars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+}
+
+body.is-glitching .glitch-bars {
+  animation: glitch-bars-flash 1.8s steps(12, end) forwards;
+}
+
+@keyframes glitch-bars-flash {
+  0% {
+    opacity: 0;
+    background: none;
+  }
+  8% {
+    opacity: 0.85;
+    background:
+      linear-gradient(to bottom, transparent 18%, rgba(var(--glitch-rgb), 0.28) 18%, rgba(var(--glitch-rgb), 0.28) 20%, transparent 20%),
+      linear-gradient(to bottom, transparent 67%, rgba(var(--accent-rgb), 0.22) 67%, rgba(var(--accent-rgb), 0.22) 69%, transparent 69%);
+  }
+  18% {
+    opacity: 0.25;
+  }
+  28% {
+    opacity: 0.9;
+    background:
+      linear-gradient(to bottom, transparent 41%, rgba(var(--accent-rgb), 0.28) 41%, rgba(var(--accent-rgb), 0.28) 43.5%, transparent 43.5%),
+      linear-gradient(to bottom, transparent 82%, rgba(var(--glitch-rgb), 0.32) 82%, rgba(var(--glitch-rgb), 0.32) 84%, transparent 84%);
+  }
+  44% {
+    opacity: 0.15;
+  }
+  58% {
+    opacity: 0.75;
+    background:
+      linear-gradient(to bottom, transparent 9%, rgba(var(--glitch-rgb), 0.24) 9%, rgba(var(--glitch-rgb), 0.24) 11%, transparent 11%),
+      linear-gradient(to bottom, transparent 54%, rgba(var(--accent-rgb), 0.24) 54%, rgba(var(--accent-rgb), 0.24) 55.5%, transparent 55.5%);
+  }
+  75% {
+    opacity: 0.45;
+  }
+  88% {
+    opacity: 0.65;
+    background:
+      linear-gradient(to bottom, transparent 31%, rgba(var(--glitch-rgb), 0.22) 31%, rgba(var(--glitch-rgb), 0.22) 32.5%, transparent 32.5%);
+  }
+  100% {
+    opacity: 0;
+    background: none;
+  }
+}
+
+/* Rapid screen shake during the zero-hour glitch burst */
+body.is-glitching .page-main {
+  animation: screen-shake 1.8s steps(18, end);
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  7%  { transform: translate(-3px, 2px); }
+  14% { transform: translate(4px, -2px); }
+  21% { transform: translate(-3px, -1px); }
+  29% { transform: translate(3px, 3px); }
+  37% { transform: translate(-4px, 1px); }
+  45% { transform: translate(2px, -3px); }
+  54% { transform: translate(-2px, 2px); }
+  63% { transform: translate(3px, -1px); }
+  72% { transform: translate(-2px, -2px); }
+  82% { transform: translate(2px, 1px); }
+  91% { transform: translate(-1px, 1px); }
+}
+
+/* ----------------------------------------------------------------------------
+   4. HERO TOP-LEFT ICON CONTROLS (Scroll naturally with the hero)
+   ---------------------------------------------------------------------------- */
+.controls-rail {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.18s var(--ease-out),
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.28);
+}
+
+.icon-btn:active {
+  transform: translateY(0);
+}
+
+/* Swap Moon/Sun SVG based on active theme */
+[data-theme="dark"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: block; }
+[data-theme="light"] .icon-sun { display: block; }
+[data-theme="light"] .icon-moon { display: none; }
+
+/* Swap Speaker On/Muted SVG based on sound button state */
+.icon-btn.is-muted .icon-sound-on { display: none; }
+.icon-btn.is-muted .icon-sound-off { display: block; }
+.icon-btn.is-muted {
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+.icon-btn:not(.is-muted) .icon-sound-on { display: block; }
+.icon-btn:not(.is-muted) .icon-sound-off { display: none; }
+
+/* ----------------------------------------------------------------------------
+   5. MAIN LAYOUT & HERO SECTION
+   ---------------------------------------------------------------------------- */
+.page-main {
+  position: relative;
+  z-index: 3;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.5rem 4.25rem;
+  overflow: hidden;
+}
+
+/* Ultra-subtle slow ambient horizontal scan beam across the hero section */
+.hero-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 140px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    var(--scan-beam-color) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transform: translateY(-160px);
+  animation: hero-scan-sweep 9s ease-in-out infinite;
+}
+
+@keyframes hero-scan-sweep {
+  0% {
+    transform: translateY(-160px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Smooth entrance fade-in on load */
+.reveal-in {
+  animation: hero-fade-in 0.7s var(--ease-out) both;
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Localized soft radial scrim directly behind the centered hero text block */
+.hero-header-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.9rem 2rem 0.6rem;
+  margin-bottom: 1.9rem;
+  isolation: isolate;
+}
+
+.hero-header-block::before {
+  content: '';
+  position: absolute;
+  inset: -1.6rem -3.25rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 56% 58% at 50% 50%,
+    var(--hero-scrim) 0%,
+    var(--hero-scrim-mid) 50%,
+    rgba(0, 0, 0, 0) 82%
+  );
+  transition: background 0.3s ease;
+}
+
+/* Organizer eyebrow: BYTECRAFT */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em; /* Visually center letter-spaced text */
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+  text-shadow: 0 0 12px var(--bg), 0 0 22px var(--bg), var(--glow-colon);
+}
+
+/* Main massive title: HACKATHON */
+.hero-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9.5vw, 6.75rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  text-shadow: var(--glow-text);
+  margin-bottom: 1.15rem;
+  user-select: none;
+}
+
+/* RGB chromatic split pseudo-elements (hidden except during glitch bursts) */
+.hero-title::before,
+.hero-title::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-title::before {
+  color: var(--glitch);
+  text-shadow: none;
+}
+
+.hero-title::after {
+  color: var(--accent);
+  text-shadow: none;
+}
+
+/* Occasional brief micro-glitch flicker OR crisp glitch on hover */
+.hero-title.is-micro-glitch::before,
+body.is-glitching .hero-title::before {
+  opacity: 0.85;
+  animation: glitch-slice-a 0.32s steps(6, end) infinite;
+}
+
+.hero-title.is-micro-glitch::after,
+body.is-glitching .hero-title::after {
+  opacity: 0.85;
+  animation: glitch-slice-b 0.28s steps(6, end) infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-title:hover::before {
+    opacity: 0.8;
+    animation: glitch-slice-a 0.28s steps(6, end) infinite;
+  }
+
+  .hero-title:hover::after {
+    opacity: 0.8;
+    animation: glitch-slice-b 0.24s steps(6, end) infinite;
+  }
+}
+
+@keyframes glitch-slice-a {
+  0%   { clip-path: inset(12% 0 68% 0); transform: translate(-4px, -1px); }
+  25%  { clip-path: inset(56% 0 22% 0); transform: translate(4px, 1px); }
+  50%  { clip-path: inset(30% 0 48% 0); transform: translate(-3px, 2px); }
+  75%  { clip-path: inset(72% 0 8% 0);  transform: translate(3px, -1px); }
+  100% { clip-path: inset(18% 0 62% 0); transform: translate(-2px, 0); }
+}
+
+@keyframes glitch-slice-b {
+  0%   { clip-path: inset(62% 0 18% 0); transform: translate(4px, 1px); }
+  25%  { clip-path: inset(10% 0 70% 0); transform: translate(-4px, -1px); }
+  50%  { clip-path: inset(46% 0 32% 0); transform: translate(3px, -2px); }
+  75%  { clip-path: inset(22% 0 58% 0); transform: translate(-3px, 1px); }
+  100% { clip-path: inset(74% 0 6% 0);  transform: translate(2px, 0); }
+}
+
+/* Meta info line: 31/01/2027 • 4:00 PM | Library 1st Floor */
+.hero-meta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.6vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+  text-shadow: 0 0 14px var(--bg), 0 0 24px var(--bg);
+}
+
+/* ----------------------------------------------------------------------------
+   6. COUNTDOWN TIMER GRID
+   ---------------------------------------------------------------------------- */
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.6vw, 1.15rem);
+  width: 100%;
+  margin-bottom: 2.6rem;
+}
+
+.time-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(118px, 16vw, 164px);
+  padding: clamp(1.15rem, 2.5vw, 1.65rem) 0.75rem clamp(0.95rem, 2vw, 1.25rem);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.22s var(--ease-out),
+    border-color 0.22s ease,
+    background-color 0.3s ease,
+    box-shadow 0.22s ease;
+}
+
+/* Crisp 4-corner glowing HUD L-brackets drawn cleanly with two pseudo-elements */
+.time-card::before,
+.time-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: var(--radius-md);
+  opacity: 0.82;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.time-card::before {
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 10px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 2px 10px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 10px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 2px 10px no-repeat;
+}
+
+.time-card::after {
+  background:
+    linear-gradient(var(--accent), var(--accent)) bottom left / 10px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 2px 10px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 10px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 2px 10px no-repeat;
+}
+
+.time-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), 0 0 24px rgba(var(--accent-rgb), 0.24);
+}
+
+.time-card:hover::before,
+.time-card:hover::after {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(var(--accent-rgb), 0.6));
+}
+
+/* Bold JetBrains Mono + tabular-nums so every digit (like 5 vs S) is unmistakable */
+.time-value {
+  font-family: var(--font-mono);
+  font-size: clamp(2.3rem, 5vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-shadow: var(--glow-colon);
+  transition: color 0.2s ease, transform 0.16s var(--ease-out);
+}
+
+/* Subtle tick/pulse when the SECONDS digit updates */
+.time-value.is-ticking {
+  animation: digit-tick 0.24s var(--ease-out);
+}
+
+@keyframes digit-tick {
+  0% {
+    transform: scale(1.06);
+    filter: brightness(1.25);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.time-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.1vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--text-secondary);
+  margin-top: 0.72rem;
+}
+
+.time-colon {
+  font-family: var(--font-mono);
+  font-size: clamp(1.9rem, 4.1vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: var(--glow-colon);
+  padding-bottom: 1.35rem;
+  user-select: none;
+  opacity: 0.85;
+  animation: colon-pulse 1s steps(2, end) infinite;
+}
+
+@keyframes colon-pulse {
+  0%, 49% { opacity: 0.9; }
+  50%, 100% { opacity: 0.3; }
+}
+
+/* ----------------------------------------------------------------------------
+   7. ZERO-HOUR FINALE PANEL (Replaces countdown cards at 00:00:00:00)
+   ---------------------------------------------------------------------------- */
+.zero-hour-panel {
+  width: 100%;
+  max-width: 720px;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.5rem);
+  margin-bottom: 2.6rem;
+  background-color: var(--surface-strong);
+  border: 1px solid rgba(var(--glitch-rgb), 0.75);
+  border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.45),
+    0 0 36px rgba(var(--glitch-rgb), 0.22);
+  animation: zero-reveal 0.55s var(--ease-out) both;
+}
+
+@keyframes zero-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zero-line-1 {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--glitch);
+  text-shadow:
+    -2px 0 rgba(var(--accent-rgb), 0.75),
+    2px 0 rgba(var(--glitch-rgb), 0.75),
+    0 0 22px rgba(var(--glitch-rgb), 0.42);
+  margin-bottom: 0.65rem;
+}
+
+.zero-line-2 {
+  font-family: var(--font-sharp);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.6vw, 1.8rem);
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  text-shadow: var(--glow-sharp);
+  transform: skewX(-6deg);
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   8. PRIMARY CTA BUTTON & SECONDARY SCHEDULE ↓ BUTTON
+   ---------------------------------------------------------------------------- */
+.hero-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2.35rem;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(var(--accent-rgb), 0.28);
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Diagonal neon light-sweep shimmer on hover */
+.cta-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    var(--shimmer-color) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.cta-btn:hover::after {
+  animation: btn-shimmer 0.65s var(--ease-out) forwards;
+}
+
+@keyframes btn-shimmer {
+  from { left: -130%; }
+  to   { left: 160%; }
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.48);
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.cta-btn:active {
+  transform: translateY(-1px);
+}
+
+.cta-btn.is-schedule-mode {
+  background-color: var(--surface-strong);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.cta-btn.is-schedule-mode:hover {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Sleek secondary ghost/outline button below PARTICIPATE → */
+.schedule-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.56rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: var(--surface);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition:
+    transform 0.2s var(--ease-out),
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.schedule-scroll-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--surface-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.22);
+}
+
+.schedule-arrow {
+  color: var(--accent);
+  animation: arrow-float 1.9s ease-in-out infinite;
+}
+
+@keyframes arrow-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+
+/* ----------------------------------------------------------------------------
+   9. HERO BOTTOM BAR (Understated Author Credit + Tiny Preview Toggle)
+   ---------------------------------------------------------------------------- */
+.hero-bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.35rem;
+  pointer-events: none;
+}
+
+/* Intentionally small, compact, single-line author credit */
+.hero-credit {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 1vw, 0.72rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  opacity: 0.72;
+  white-space: nowrap;
+  pointer-events: auto;
+  text-shadow: 0 0 10px var(--bg), 0 0 18px var(--bg);
+}
+
+/* Tiny unobtrusive preview control (> test_zero / > reset_timer) */
+.preview-btn {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 1vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  background-color: var(--surface);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.6rem;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.88;
+  pointer-events: auto;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.preview-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--surface-strong);
+  opacity: 1;
+}
+
+.preview-btn.is-reset {
+  color: var(--glitch);
+  border-color: rgba(var(--glitch-rgb), 0.45);
+}
+
+.preview-btn.is-reset:hover {
+  color: var(--text-primary);
+  border-color: var(--glitch);
+  background-color: rgba(var(--glitch-rgb), 0.14);
+}
+
+/* ----------------------------------------------------------------------------
+   10. TERMINAL SCHEDULE SECTION (Below the Hero Fold)
+   ---------------------------------------------------------------------------- */
+.schedule-section {
+  width: 100%;
+  min-height: calc(100svh - 72px);
+  padding: 5.5rem 1.5rem 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.terminal-window {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  background-color: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Subtle 4-corner HUD brackets framing the terminal schedule window */
+.terminal-window::before,
+.terminal-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: var(--radius-md);
+  opacity: 0.8;
+}
+
+.terminal-window::before {
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 2px 14px no-repeat;
+}
+
+.terminal-window::after {
+  background:
+    linear-gradient(var(--accent), var(--accent)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 2px 14px no-repeat;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  background-color: var(--terminal-bar);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red { background-color: var(--dot-red); }
+.dot-yellow { background-color: var(--dot-yellow); }
+.dot-green { background-color: var(--dot-green); }
+
+.terminal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+/* Tiny blinking green live indicator dot in the terminal title bar */
+.terminal-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.75);
+  animation: status-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes status-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.28; transform: scale(0.85); }
+}
+
+.terminal-spacer {
+  width: 46px; /* Balances the 3 dots on the left */
+}
+
+.terminal-body {
+  padding: clamp(1.35rem, 3vw, 2.15rem);
+}
+
+.terminal-command {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.5vw, 0.96rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.prompt-symbol {
+  color: var(--accent);
+  margin-right: 0.45rem;
+}
+
+.command-text {
+  color: var(--accent);
+}
+
+/* Blinking block cursor */
+.cursor-block {
+  display: inline-block;
+  margin-left: 0.2rem;
+  color: var(--accent);
+  font-weight: 700;
+  animation: cursor-blink 1s steps(2, end) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.schedule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.schedule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.6rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.35vw, 0.9rem);
+  line-height: 1.5;
+  transition: background-color 0.16s ease, transform 0.16s var(--ease-out);
+}
+
+.schedule-row:last-child {
+  border-bottom: none;
+}
+
+.schedule-row:hover {
+  background-color: var(--surface-hover);
+  transform: translateX(4px);
+}
+
+.schedule-time {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.schedule-sep {
+  color: var(--text-secondary);
+  opacity: 0.65;
+}
+
+.schedule-main {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.schedule-dash {
+  color: var(--text-secondary);
+  opacity: 0.55;
+}
+
+.schedule-desc {
+  color: var(--text-secondary);
+}
+
+/* Staggered terminal scroll reveal (triggered by IntersectionObserver in script.js) */
+.terminal-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.42s var(--ease-out), transform 0.42s var(--ease-out);
+}
+
+.terminal-window.is-revealed .terminal-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.terminal-window.is-revealed [data-step="1"] { transition-delay: 0.09s; }
+.terminal-window.is-revealed [data-step="2"] { transition-delay: 0.17s; }
+.terminal-window.is-revealed [data-step="3"] { transition-delay: 0.25s; }
+.terminal-window.is-revealed [data-step="4"] { transition-delay: 0.33s; }
+.terminal-window.is-revealed [data-step="5"] { transition-delay: 0.41s; }
+.terminal-window.is-revealed [data-step="6"] { transition-delay: 0.49s; }
+.terminal-window.is-revealed [data-step="7"] { transition-delay: 0.56s; }
+
+/* Subtle bottom bar inside the terminal schedule with ↑ BACK_TO_TOP link */
+.terminal-footer-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1.15rem;
+  margin-top: 0.65rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s var(--ease-out);
+}
+
+.back-to-top-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------------------------------
+   11. MINIMAL FOOTER
+   ---------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 1.5rem 1.25rem 2.25rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: rgba(10, 15, 13, 0.32);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+[data-theme="light"] .site-footer {
+  background-color: rgba(242, 247, 244, 0.58);
+}
+
+.footer-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.footer-brand {
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.footer-divider {
+  opacity: 0.4;
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.footer-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+.footer-credit {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 1vw, 0.72rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------------------
+   12. RESPONSIVE BREAKPOINTS (Mobile down to 360px wide)
+   ---------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .controls-rail {
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 0.6rem;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero {
+    padding: 5.5rem 1rem 4.25rem;
+  }
+
+  .hero-header-block {
+    padding: 0.65rem 0.75rem 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-header-block::before {
+    inset: -1.1rem -1.25rem;
+    background: radial-gradient(
+      ellipse 78% 68% at 50% 50%,
+      var(--hero-scrim) 0%,
+      var(--hero-scrim-mid) 56%,
+      rgba(0, 0, 0, 0) 88%
+    );
+  }
+
+  .hero-title {
+    font-size: clamp(2.55rem, 13.5vw, 3.6rem);
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-meta {
+    font-size: 0.78rem;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  /* Clean 2x2 grid on mobile; horizontal colons hidden for balanced alignment */
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    max-width: 320px;
+    margin-bottom: 2.1rem;
+  }
+
+  .time-colon {
+    display: none;
+  }
+
+  .time-card {
+    width: 100%;
+    padding: 1.15rem 0.5rem 0.95rem;
+  }
+
+  .time-value {
+    font-size: clamp(2.15rem, 9.5vw, 2.75rem);
+  }
+
+  .cta-btn {
+    padding: 0.9rem 1.85rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-bottom-bar {
+    padding: 0 0.95rem;
+    bottom: 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .schedule-section {
+    padding: 3.5rem 1rem 3rem;
+  }
+
+  .terminal-body {
+    padding: 1.15rem 1rem;
+  }
+
+  /* Stack schedule rows cleanly on narrow screens */
+  .schedule-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.55rem;
+    row-gap: 0.15rem;
+    padding: 0.8rem 0.6rem;
+  }
+
+  .schedule-sep,
+  .schedule-dash {
+    display: none;
+  }
+
+  .schedule-desc {
+    grid-column: 1 / -1;
+    padding-left: 0.1rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-bottom-bar {
+    padding: 0 0.7rem;
+  }
+
+  .hero-credit,
+  .preview-btn {
+    font-size: 0.62rem;
+  }
+
+  .preview-btn {
+    padding: 0.25rem 0.45rem;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   13. REDUCED MOTION ACCESSIBILITY
+   ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body.is-glitching .page-main,
+  body.is-glitching .glitch-bars,
+  .hero-scan-beam,
+  .schedule-arrow,
+  .terminal-status-dot {
+    animation: none !important;
+  }
+
+  .hero-scan-beam,
+  .cursor-spotlight {
+    display: none !important;
+  }
+
+  .terminal-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
