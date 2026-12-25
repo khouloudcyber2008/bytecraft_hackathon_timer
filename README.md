@@ -4,7 +4,7 @@ A responsive, Matrix-inspired countdown page built for **BYTECRAFT HACKATHON** u
 
 ## Live Demo
 
-`https://khouloudcyber2008.github.io/bytecraft_hackathon_timer/`
+https://khouloudcyber2008.github.io/bytecraft_hackathon_timer/
 
 ## Features
 
